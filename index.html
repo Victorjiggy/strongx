@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StrongX Fitness</title>
+
+  <!-- TAILWIND -->
+  <script src="https://cdn.tailwindcss.com"></script>
+    <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+  />
+
+  <!-- ICONIFY -->
+  <script src="https://code.iconify.design/iconify-icon/1.0.8/iconify-icon.min.js"></script>
+
+  <!-- GOOGLE FONTS -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#000;
+      overflow-x:hidden;
+    }
+
+    .heading-font{
+      font-family:'Orbitron',sans-serif;
+    }
+
+    .hero-bg{
+      background:
+      linear-gradient(to right, rgba(0,0,0,.9), rgba(0,0,0,.55), rgba(0,0,0,.88)),
+      url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1974&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+    }
+
+    .yellow{
+      color:#ffe600;
+    }
+
+    .btn-yellow{
+      background:#ffe600;
+      color:#000;
+      transition:.3s;
+    }
+
+    .btn-yellow:hover{
+      background:#fff45c;
+      transform:translateY(-2px);
+    }
+
+    .bottom-strip{
+      transform:rotate(-4deg);
+    }
+
+    .social-line{
+      writing-mode:vertical-rl;
+      transform:rotate(180deg);
+      letter-spacing:4px;
+    }
+
+    .hero-title div{
+      line-height:.9;
+    }
+
+    .ticker {
+    overflow: hidden;
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .ticker-content {
+    display: flex;
+    gap: 40px;
+    animation: tickerMove 12s linear infinite;
+  }
+
+  .ticker-reverse {
+    animation-direction: reverse;
+  }
+
+  
+  
+
+  @keyframes tickerMove {
+    0% {
+      transform: translateX(100%);
+    }
+
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  .testimonialSwiper {
+  padding: 40px 0 80px;
+}
+
+.testimonial-card {
+  background: #111;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 30px;
+  padding: 40px;
+  text-align: center;
+  transition: .5s;
+}
+
+.testimonial-card h4 {
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+}
+
+.testimonial-card span {
+  color: #ffe600;
+  display: block;
+  margin-top: 5px;
+}
+
+.testimonial-card p {
+  color: rgba(255,255,255,.75);
+  margin-top: 20px;
+  line-height: 1.8;
+}
+
+/* CENTER CARD */
+.swiper-slide-active .testimonial-card {
+  background: #ffe600;
+  transform: scale(1.05);
+  box-shadow: 0 0 60px rgba(255,230,0,.5);
+}
+
+.swiper-slide-active .testimonial-card h4,
+.swiper-slide-active .testimonial-card p,
+.swiper-slide-active .testimonial-card span {
+  color: black;
+}
+
+.perspective {
+  perspective: 1400px;
+}
+
+.flip-card {
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: scale(0.9) translateY(20px);
+  transition: all 0.8s ease;
+}
+
+.flip-card.active-card {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  z-index: 20;
+  filter: drop-shadow(0 25px 60px rgba(255,230,0,0.15));
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.9s ease;
+}
+
+.flip-card.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 40px;
+  overflow: hidden;
+}
+
+/* BACK FACE FIX */
+.flip-back {
+  background: rgba(0,0,0,0.85);
+  transform: rotateY(180deg);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+  </style>
+</head>
+
+<body class="bg-black text-white">
+
+  <!-- TOP BAR -->
+  <div class="w-full border-b border-white/10 bg-black px-8 py-3">
+
+    <div class="max-w-7xl mx-auto flex items-center justify-between text-[13px]">
+
+      <!-- TIME -->
+      <div class="flex items-center gap-2">
+
+        <iconify-icon
+          icon="solar:clock-circle-bold"
+          class="text-[#ffe600] text-[18px]">
+        </iconify-icon>
+
+        <span class="text-white">
+          6 a.m - 9 p.m (Mon - Sun)
+        </span>
+
+      </div>
+
+      <!-- CONTACT -->
+      <div class="flex items-center gap-8">
+
+        <!-- PHONE -->
+        <div class="flex items-center gap-2">
+
+          <iconify-icon
+            icon="solar:phone-bold"
+            class="text-[#ffe600] text-[18px]">
+          </iconify-icon>
+
+          <span class="text-white">
+            +250 (0) 256 216
+          </span>
+
+        </div>
+
+        <!-- EMAIL -->
+        <div class="flex items-center gap-2">
+
+          <iconify-icon
+            icon="solar:letter-bold"
+            class="text-[#ffe600] text-[18px]">
+          </iconify-icon>
+
+          <span class="text-white">
+            contact@strongx.com
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- NAVBAR -->
+<header class="fixed top-[7px] left-0 w-full z-50 backdrop-blur-lg bg-black/40 border-b border-white/10">
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+    <div class="flex items-center justify-between py-5">
+
+      <!-- LOGO -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 border-2 border-[#ffe600] rounded-full flex items-center justify-center">
+          <span class="text-[#ffe600] font-bold text-xl">Z</span>
+        </div>
+        <h1 class="heading-font text-2xl lg:text-3xl font-bold text-[#ffe600]">StrongX</h1>
+      </div>
+
+      <!-- DESKTOP MENU -->
+      <nav class="hidden lg:flex items-center gap-10 text-[15px] font-medium uppercase">
+        <a href="#home" class="hover:text-[#ffe600]">Home</a>
+        <a href="#about" class="hover:text-[#ffe600]">About</a>
+        <a href="#services" class="hover:text-[#ffe600]">Services</a>
+        <a href="#events" class="hover:text-[#ffe600]">Events</a>
+        <a href="#equipment" class="hover:text-[#ffe600]">Equipment</a>
+        <a href="#membership" class="hover:text-[#ffe600]">Membership</a>
+      </nav>
+
+      <!-- BUTTON (DESKTOP ONLY) -->
+      <button onclick="openModal()" class="hidden lg:block btn-yellow px-7 py-3 rounded-lg font-semibold text-sm">
+        Try for FREE
+      </button>
+
+      <!-- HAMBURGER (MOBILE ONLY) -->
+      <button id="menuBtn" class="lg:hidden text-white text-3xl">
+        ☰
+      </button>
+
+    </div>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div id="mobileMenu" class="hidden lg:hidden bg-black/95 border-t border-white/10">
+
+    <div class="flex flex-col gap-6 px-8 py-6 text-[16px]">
+
+      <a href="#home" class="hover:text-[#ffe600]">Home</a>
+      <a href="#about" class="hover:text-[#ffe600]">About</a>
+      <a href="#services" class="hover:text-[#ffe600]">Services</a>
+      <a href="#events" class="hover:text-[#ffe600]">Events</a>
+      <a href="#equipment" class="hover:text-[#ffe600]">Equipment</a>
+      <a href="#membership" class="hover:text-[#ffe600]">Membership</a>
+
+      <button onclick="openModal()" class="btn-yellow px-7 py-3 rounded-lg font-semibold text-sm w-fit">
+        Try for FREE
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+
+  <!-- HERO SECTION -->
+  <section  id="home" class="hero-bg min-h-screen relative overflow-hidden">
+
+    <!-- OVERLAY -->
+    <div class="absolute inset-0 bg-black/30"></div>
+
+    <!-- SOCIAL -->
+    <div class="absolute left-5 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center gap-6">
+
+      <div class="social-line text-sm text-white/70">
+        Follow us
+      </div>
+
+      <div class="flex flex-col gap-5">
+
+        <!-- X -->
+        <a href="#">
+
+          <iconify-icon
+            icon="ri:twitter-x-fill"
+            class="text-white/70 text-[18px] hover:text-[#ffe600] transition">
+          </iconify-icon>
+
+        </a>
+
+        <!-- INSTAGRAM -->
+        <a href="#">
+
+          <iconify-icon
+            icon="mdi:instagram"
+            class="text-white/70 text-[18px] hover:text-[#ffe600] transition">
+          </iconify-icon>
+
+        </a>
+
+        <!-- LINKEDIN -->
+        <a href="#">
+
+          <iconify-icon
+            icon="mdi:linkedin"
+            class="text-white/70 text-[18px] hover:text-[#ffe600] transition">
+          </iconify-icon>
+
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="relative z-20 max-w-7xl mx-auto px-8 min-h-screen flex items-center =">
+
+      <div class="max-w-5xl pt-24">
+
+        <!-- TAG -->
+        <div class="inline-flex items-center bg-white rounded-full px-5 py-2 text-black text-sm font-semibold mb-8 border-[5px] border-black shadow-2xl">
+
+          Trusted by 100k+ clients
+
+        </div>
+
+        <!-- TITLE -->
+        <h1 class="heading-font uppercase font-black hero-title  ml-5">
+
+          <div class="text-white text-[30px] sm:text-[55px] md:text-[90px] lg:text-[90px]">
+            Transform
+          </div>
+
+          <div class="yellow text-[70px] sm:text-[55px] md:text-[90px] lg:text-[90px]">
+            Body and Mind
+          </div>
+
+          <div class="text-white text-[70px] sm:text-[55px] md:text-[90px] lg:text-[90px]">
+            At StrongX
+          </div>
+
+        </h1>
+
+        <!-- DESCRIPTION -->
+        <p class="mt-8 text-white/80 text-[17px] leading-relaxed max-w-2xl ml-6 sm:text-[55px] md:text-xl">
+
+          With ten years of experience in the health and wellness
+          industry, our fitness solution continues to be a top
+          option throughout the U.S.
+
+        </p>
+
+        <!-- BUTTON -->
+        <div class="mt-5 mb-[30%] flex items-center gap-5">
+
+          <button onclick="openModal()" class="btn-yellow px-10 py-5 rounded-xl text-lg font-bold flex items-center gap-3 shadow-2xl ">
+
+            See more
+
+            <iconify-icon
+              icon="solar:arrow-right-bold"
+              class="text-black text-[20px]">
+            </iconify-icon>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT DARK SHADE -->
+    <div class="absolute right-0 top-0 h-full w-[320px] bg-black/25"></div>
+
+    <!-- BOTTOM STRIPS -->
+    <div class="absolute bottom-[-45px] left-[-40px] w-[120%]">
+
+      <!-- YELLOW STRIP -->
+<div class="bottom-strip bg-[#ffe600] py-6">
+
+  <div class="ticker">
+
+    <div class="ticker-content justify-around heading-font font-black uppercase tracking-[3px] text-3xl">
+
+      <span >Gym</span>
+      <span class="text-black">•</span>
+
+      <span>Yoga</span>
+      <span class="text-black">•</span>
+
+      <span>Fitness</span>
+      <span class="text-black">•</span>
+
+      <span>Training</span>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- WHITE STRIP -->
+<div class="bottom-strip bg-white py-5 mt-3 mb-[7%] ">
+
+  <div class="ticker">
+
+    <div class="ticker-content ticker-reverse justify-around heading-font font-black uppercase tracking-[6px] text-3xl text-black">
+
+      <span>Gym</span>
+      <span class="text-[#ffe600]">•</span>
+
+      <span>Yoga</span>
+      <span class="text-[#ffe600]">•</span>
+
+      <span>Fitness</span>
+      <span class="text-[#ffe600]">•</span>
+
+      <span >Training</span>
+
+    </div>
+
+  </div>
+
+</div>
+
+    </div>
+
+  </section>
+
+ <section id="about" class="py-20 md:py-28 lg:py-32 px-4 sm:px-6 bg-zinc-950 relative overflow-hidden">
+
+  <!-- BACKGROUND GLOW -->
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,230,0,0.10),transparent_60%)]"></div>
+
+  <div class="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+
+    <!-- LEFT CONTENT -->
+    <div class="text-center lg:text-left">
+
+      <span class="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 sm:px-5 py-2 rounded-full text-yellow-400 text-xs sm:text-sm font-bold backdrop-blur-lg">
+        ABOUT STRONGX
+      </span>
+
+      <h2 class="heading-font text-4xl sm:text-5xl lg:text-6xl font-black text-white mt-6 leading-[1.1]">
+        We Build
+        <span class="text-yellow-400">Stronger</span>
+        Bodies & Minds
+      </h2>
+
+      <p class="text-gray-400 mt-6 text-base sm:text-lg leading-relaxed max-w-xl">
+        StrongX is not just a gym — it is a transformation system.
+        We combine elite training, nutrition science, and discipline coaching
+        to help you unlock your full physical potential.
+      </p>
+
+      <!-- STATS -->
+      <div class="grid grid-cols-2 gap-6 sm:gap-8 max-w-xl mt-8">
+
+        <div>
+          <h3 class="heading-font text-yellow-400 text-3xl sm:text-4xl lg:text-5xl font-extrabold counter" data-target="100">0</h3>
+          <p class="text-gray-400 mt-2">Clients</p>
+        </div>
+
+        <div>
+          <h3 class="heading-font text-yellow-400 text-3xl sm:text-4xl lg:text-5xl font-extrabold counter" data-target="80">0</h3>
+          <p class="text-gray-400 mt-2">Expert Trainers</p>
+        </div>
+
+        <div>
+          <h3 class="heading-font text-yellow-400 text-3xl sm:text-4xl lg:text-5xl font-extrabold counter" data-target="8">0</h3>
+          <p class="text-gray-400 mt-2">Branches</p>
+        </div>
+
+        <div>
+          <h3 class="heading-font text-yellow-400 text-3xl sm:text-4xl lg:text-5xl font-extrabold counter" data-target="10">0</h3>
+          <p class="text-gray-400 mt-2">Years Experience</p>
+        </div>
+
+      </div>
+
+      <!-- BUTTON -->
+      <button class="mt-10 w-full sm:w-auto bg-yellow-400 text-black font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-xl hover:scale-105 transition shadow-[0_0_40px_rgba(255,230,0,0.3)]">
+        Join StrongX Today
+      </button>
+
+    </div>
+
+    <!-- RIGHT VISUAL (3D STYLE CARDS) -->
+    <div class="relative h-[380px] sm:h-[450px] lg:h-[520px] perspective w-full">
+
+      <div class="relative w-full h-full">
+
+        <!-- CARD 1 -->
+        <div class="flip-card active-card absolute inset-0">
+          <div class="flip-inner">
+
+            <!-- FRONT -->
+            <div class="flip-front">
+              <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd"
+                   class="w-full h-full object-cover rounded-[30px] sm:rounded-[40px]">
+            </div>
+
+            <!-- BACK -->
+            <div class="flip-back">
+              <div class="flex flex-col justify-center items-center text-center h-full px-6 sm:px-10">
+
+                <h3 class="text-2xl sm:text-3xl font-bold text-yellow-400">
+                  Elite Training
+                </h3>
+
+                <p class="mt-4 text-gray-300 max-w-xs text-sm sm:text-base">
+                  Personalized coaching for maximum muscle growth.
+                </p>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="flip-card absolute inset-0">
+          <div class="flip-inner">
+
+            <div class="flip-front">
+              <img src="https://images.unsplash.com/photo-1550345332-09e3ac987658"
+                   class="w-full h-full object-cover rounded-[30px] sm:rounded-[40px]">
+            </div>
+
+            <div class="flip-back">
+              <div class="flex flex-col justify-center items-center text-center h-full px-6 sm:px-10">
+
+                <h3 class="text-2xl sm:text-3xl font-bold text-yellow-400">
+                  Strength Program
+                </h3>
+
+                <p class="mt-4 text-gray-300 max-w-xs text-sm sm:text-base">
+                  Build raw power with progressive overload training.
+                </p>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="flip-card absolute inset-0">
+          <div class="flip-inner">
+
+            <div class="flip-front">
+              <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b"
+                   class="w-full h-full object-cover rounded-[30px] sm:rounded-[40px]">
+            </div>
+
+            <div class="flip-back">
+              <div class="flex flex-col justify-center items-center text-center h-full px-6 sm:px-10">
+
+                <h3 class="text-2xl sm:text-3xl font-bold text-yellow-400">
+                  Fat Loss System
+                </h3>
+
+                <p class="mt-4 text-gray-300 max-w-xs text-sm sm:text-base">
+                  Burn fat efficiently with science-backed routines.
+                </p>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+  <section id="services" class="py-16 sm:py-20 lg:py-24 px-4 sm:px-6">
+
+  <div class="text-center mb-10 sm:mb-14">
+    <h2 class="text-3xl sm:text-4xl lg:text-5xl text-yellow-400 uppercase mb-4 heading-font">
+      OUR SERVICES
+    </h2>
+
+    <p class="text-gray-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+      StrongX offers 5 popular services to help you make comfortable choices
+      that suit your needs.
+    </p>
+  </div>
+
+  <!-- SLIDER -->
+  <div class="swiper mySwiper">
+
+    <div class="swiper-wrapper">
+
+      <!-- CARD -->
+      <div class="swiper-slide">
+        <div class="relative overflow-hidden group h-[320px] sm:h-[420px] lg:h-[500px] rounded-xl">
+
+          <img
+            src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48"
+            class="w-full h-full object-cover"
+          />
+
+          <div class="absolute inset-0 bg-yellow-500/40 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+
+          <div class="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-10">
+            <h3 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-widest heading-font">
+              GYM
+            </h3>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CARD -->
+      <div class="swiper-slide">
+        <div class="relative overflow-hidden group h-[320px] sm:h-[420px] lg:h-[500px] rounded-xl">
+
+          <img
+            src="https://images.unsplash.com/photo-1518611012118-696072aa579a"
+            class="w-full h-full object-cover"
+          />
+
+          <div class="absolute inset-0 bg-yellow-500/40 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+
+          <div class="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-10">
+            <h3 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-widest heading-font">
+              YOGA
+            </h3>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CARD -->
+      <div class="swiper-slide">
+        <div class="relative overflow-hidden group h-[320px] sm:h-[420px] lg:h-[500px] rounded-xl">
+
+          <img
+            src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438"
+            class="w-full h-full object-cover"
+          />
+
+          <div class="absolute inset-0 bg-yellow-500/40 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+
+          <div class="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-10">
+            <h3 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-widest heading-font">
+              KICKFIT
+            </h3>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CARD -->
+      <div class="swiper-slide">
+        <div class="relative overflow-hidden group h-[320px] sm:h-[420px] lg:h-[500px] rounded-xl">
+
+          <img
+            src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd"
+            class="w-full h-full object-cover"
+          />
+
+          <div class="absolute inset-0 bg-yellow-500/40 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+
+          <div class="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-10">
+            <h3 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-widest heading-font">
+              GROUP-X
+            </h3>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CARD -->
+      <div class="swiper-slide">
+        <div class="relative overflow-hidden group h-[320px] sm:h-[420px] lg:h-[500px] rounded-xl">
+
+          <img
+            src="https://images.unsplash.com/photo-1519315901367-f34ff9154487"
+            class="w-full h-full object-cover"
+          />
+
+          <div class="absolute inset-0 bg-yellow-500/40 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+
+          <div class="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-10">
+            <h3 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-widest heading-font">
+              SWIMMING
+            </h3>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+ <section id="events" class="py-16 sm:py-24 lg:py-28 px-4 sm:px-6 bg-gradient-to-b from-black to-zinc-950">
+
+  <div class="text-center mb-12 sm:mb-16">
+    <h2 class="heading-font text-3xl sm:text-4xl lg:text-5xl text-yellow-400 uppercase">
+      Upcoming Events
+    </h2>
+
+    <p class="text-gray-400 mt-4 text-sm sm:text-base max-w-2xl mx-auto">
+      Join our fitness competitions, bootcamps and transformation challenges.
+    </p>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
+
+    <!-- LEFT BIG CARD -->
+    <div class="group relative w-full h-[420px] sm:h-[600px] lg:h-[930px] rounded-[24px] sm:rounded-[30px] overflow-hidden border border-yellow-400/20">
+
+      <img
+        src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438"
+        class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700"
+      >
+
+      <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+
+      <div class="relative z-10 h-full flex flex-col justify-end p-6 sm:p-8 lg:p-10">
+
+        <span class="bg-yellow-400 text-black px-4 py-2 rounded-full text-xs sm:text-sm font-bold w-fit">
+          FEATURED EVENT
+        </span>
+
+        <h2 class="text-3xl sm:text-5xl lg:text-6xl heading-font font-black mt-5">
+          Summer Fitness Challenge
+        </h2>
+
+        <p class="text-white/80 mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg max-w-xl">
+          Join hundreds of athletes in our biggest transformation challenge of the year.
+        </p>
+
+        <button onclick="openModal()"
+          class="mt-6 sm:mt-8 bg-yellow-400 text-black font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-xl w-fit">
+          Join Event
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="grid grid-cols-1 gap-8">
+
+      <!-- TOP CARD -->
+      <div class="group relative w-full h-[320px] sm:h-[380px] lg:h-[450px] rounded-[24px] sm:rounded-[30px] overflow-hidden border border-yellow-400/20">
+
+        <img
+          src="https://images.unsplash.com/photo-1518611012118-696072aa579a"
+          class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700"
+        >
+
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+
+        <div class="relative z-10 h-full flex flex-col justify-end p-6 sm:p-8">
+
+          <span class="bg-yellow-400 text-black px-4 py-2 rounded-full text-xs sm:text-sm font-bold w-fit">
+            AUG 12
+          </span>
+
+          <h3 class="text-2xl sm:text-3xl heading-font font-black mt-4">
+            Powerlifting Contest
+          </h3>
+
+          <button onclick="openModal()"
+            class="mt-4 bg-yellow-400 text-black font-bold px-5 sm:px-6 py-2 sm:py-3 rounded-xl w-fit">
+            Register
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- BOTTOM CARD -->
+      <div class="group relative w-full h-[320px] sm:h-[380px] lg:h-[450px] rounded-[24px] sm:rounded-[30px] overflow-hidden border border-yellow-400/20">
+
+        <img
+          src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b"
+          class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700"
+        >
+
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+
+        <div class="relative z-10 h-full flex flex-col justify-end p-6 sm:p-8">
+
+          <span class="bg-yellow-400 text-black px-4 py-2 rounded-full text-xs sm:text-sm font-bold w-fit">
+            SEP 05
+          </span>
+
+          <h3 class="text-2xl sm:text-3xl heading-font font-black mt-4">
+            Transformation Camp
+          </h3>
+
+          <button onclick="openModal()"
+            class="mt-4 bg-yellow-400 text-black font-bold px-5 sm:px-6 py-2 sm:py-3 rounded-xl w-fit">
+            Learn More
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="equipment" class="py-16 sm:py-24 lg:py-28 px-4 sm:px-6 bg-black">
+
+  <div class="text-center mb-12 sm:mb-16">
+
+    <h2 class="heading-font text-3xl sm:text-4xl lg:text-5xl text-yellow-400 uppercase">
+      Equipments and Products
+    </h2>
+
+    <p class="text-gray-400 mt-4 text-sm sm:text-base max-w-2xl mx-auto">
+      Premium nutrition for maximum muscle growth.
+    </p>
+
+  </div>
+
+  <!-- GRID -->
+  <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 max-w-7xl mx-auto">
+
+    <!-- PRODUCT -->
+    <div class="bg-zinc-900 rounded-[24px] sm:rounded-[30px] p-5 sm:p-6 border border-white/10 transition duration-500 transform-gpu hover:-translate-y-4 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(255,215,0,0.25),0_20px_60px_rgba(0,0,0,0.6)] relative group overflow-hidden">
+
+      <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 bg-[radial-gradient(circle_at_top,rgba(255,215,0,0.18),transparent_60%)]"></div>
+
+      <img
+        src="images/t5.webp"
+        class="h-[200px] sm:h-[220px] lg:h-[250px] object-cover w-full rounded-2xl"
+      >
+
+      <h3 class="mt-5 text-lg sm:text-xl font-bold">
+        Multi Station Gym with Punching Bag
+        SKU: STG-I-YK-JS1522C-1
+      </h3>
+
+      <p class="text-gray-400 mt-2 text-sm sm:text-base">
+        for strength and durability build up 
+      </p>
+
+      <div class="flex justify-between items-center mt-5">
+
+        <span class="text-yellow-400 text-xl sm:text-2xl font-bold">
+          $49
+        </span>
+
+        <button onclick="openModal()" class="btn-yellow px-4 sm:px-5 py-2 rounded-lg">
+          Buy Now
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- PRODUCT -->
+    <div class="bg-zinc-900 rounded-[24px] sm:rounded-[30px] p-5 sm:p-6 border border-white/10 transition duration-500 transform-gpu hover:-translate-y-4 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(255,215,0,0.25),0_20px_60px_rgba(0,0,0,0.6)] relative group overflow-hidden">
+
+      <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 bg-[radial-gradient(circle_at_top,rgba(255,215,0,0.18),transparent_60%)]"></div>
+
+      <img src="images/t2.webp" class="h-[200px] sm:h-[220px] lg:h-[250px] object-cover w-full rounded-2xl">
+
+      <h3 class="mt-5 text-lg sm:text-xl font-bold">
+        High Power 20kg Fitness Dumbbell Set With Barbell Extension Gallant
+      </h3>
+
+      <p class="text-gray-400 mt-2 text-sm sm:text-base">
+        muscle strength and endurance training for home workouts
+      </p>
+
+      <div class="flex justify-between items-center mt-5">
+
+        <span class="text-yellow-400 text-xl sm:text-2xl font-bold">
+          $49
+        </span>
+
+        <button onclick="openModal()" class="btn-yellow px-4 sm:px-5 py-2 rounded-lg">
+          Buy Now
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- PRODUCT -->
+    <div class="bg-zinc-900 rounded-[24px] sm:rounded-[30px] p-5 sm:p-6 border border-white/10 transition duration-500 transform-gpu hover:-translate-y-4 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(255,215,0,0.25),0_20px_60px_rgba(0,0,0,0.6)] relative group overflow-hidden">
+
+      <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 bg-[radial-gradient(circle_at_top,rgba(255,215,0,0.18),transparent_60%)]"></div>
+
+      <img src="images/t4.webp" class="h-[200px] sm:h-[220px] lg:h-[250px] object-cover w-full rounded-2xl">
+
+      <h3 class="mt-5 text-lg sm:text-xl font-bold">
+        Station Gym - Four Station Gym 
+        SKU: STG-V-H85A
+      </h3>
+
+      <p class="text-gray-400 mt-2 text-sm sm:text-base">
+        High-quality equipment for a comprehensive workout
+      </p>
+
+      <div class="flex justify-between items-center mt-5">
+
+        <span class="text-yellow-400 text-xl sm:text-2xl font-bold">
+          $49
+        </span>
+
+        <button onclick="openModal()" class="btn-yellow px-4 sm:px-5 py-2 rounded-lg">
+          Buy Now
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- PRODUCT -->
+    <div class="bg-zinc-900 rounded-[24px] sm:rounded-[30px] p-5 sm:p-6 border border-white/10 transition duration-500 transform-gpu hover:-translate-y-4 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(255,215,0,0.25),0_20px_60px_rgba(0,0,0,0.6)] relative group overflow-hidden">
+
+      <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 bg-[radial-gradient(circle_at_top,rgba(255,215,0,0.18),transparent_60%)]"></div>
+
+      <img src="images/t1.webp" class="h-[200px] sm:h-[220px] lg:h-[250px] object-cover w-full rounded-2xl">
+
+      <h3 class="mt-5 text-lg sm:text-xl font-bold">
+        Treadmill EnduraSuper Touch 60A 7hp 180kg M.U.W 
+      </h3>
+
+      <p class="text-gray-400 mt-2 text-sm sm:text-base">
+        advanced treadmill for intense cardio workouts and endurance training
+      </p>
+
+      <div class="flex justify-between items-center mt-5">
+
+        <span class="text-yellow-400 text-xl sm:text-2xl font-bold">
+          $49
+        </span>
+
+        <button onclick="openModal()" class="btn-yellow px-4 sm:px-5 py-2 rounded-lg">
+          Buy Now
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- PRODUCT -->
+    <div class="bg-zinc-900 rounded-[24px] sm:rounded-[30px] p-5 sm:p-6 border border-white/10 transition duration-500 transform-gpu hover:-translate-y-4 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(255,215,0,0.25),0_20px_60px_rgba(0,0,0,0.6)] relative group overflow-hidden">
+
+      <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 bg-[radial-gradient(circle_at_top,rgba(255,215,0,0.18),transparent_60%)]"></div>
+
+      <img src="images/t3.webp" class="h-[200px] sm:h-[220px] lg:h-[250px] object-cover w-full rounded-2xl">
+
+      <h3 class="mt-5 text-lg sm:text-xl font-bold">
+        Air Bike GlideSuper 910 150kg M.U.W 
+      </h3>
+
+      <p class="text-gray-400 mt-2 text-sm sm:text-base">
+        high-intensity air bike for full-body cardio and strength training
+      </p>
+
+      <div class="flex justify-between items-center mt-5">
+
+        <span class="text-yellow-400 text-xl sm:text-2xl font-bold">
+          $49
+        </span>
+
+        <button class="btn-yellow px-4 sm:px-5 py-2 rounded-lg">
+          Buy Now
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- PRODUCT -->
+    <div class="bg-zinc-900 rounded-[24px] sm:rounded-[30px] p-5 sm:p-6 border border-white/10 transition duration-500 transform-gpu hover:-translate-y-4 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(255,215,0,0.25),0_20px_60px_rgba(0,0,0,0.6)] relative group overflow-hidden">
+
+      <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 bg-[radial-gradient(circle_at_top,rgba(255,215,0,0.18),transparent_60%)]"></div>
+
+      <img src="images/Untitled.webp" class="h-[200px] sm:h-[220px] lg:h-[250px] object-cover w-full rounded-2xl">
+
+      <h3 class="mt-5 text-lg sm:text-xl font-bold">
+        Protein Mass Gainer 
+      </h3>
+
+      <p class="text-gray-400 mt-2 text-sm sm:text-base">
+        5kg Weight Gain Formula, High-Calorie Protein Powder for Muscle Growth and Recovery
+      </p>
+
+      <div class="flex justify-between items-center mt-5">
+
+        <span class="text-yellow-400 text-xl sm:text-2xl font-bold">
+          $49
+        </span>
+
+        <button onclick="openModal()" class="btn-yellow px-4 sm:px-5 py-2 rounded-lg">
+          Buy Now
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- PRODUCT -->
+    <div class="bg-zinc-900 rounded-[24px] sm:rounded-[30px] p-5 sm:p-6 border border-white/10 transition duration-500 transform-gpu hover:-translate-y-4 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(255,215,0,0.25),0_20px_60px_rgba(0,0,0,0.6)] relative group overflow-hidden">
+
+      <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 bg-[radial-gradient(circle_at_top,rgba(255,215,0,0.18),transparent_60%)]"></div>
+
+      <img src="images/w2.webp" class="h-[200px] sm:h-[220px] lg:h-[250px] object-cover w-full rounded-2xl">
+
+      <h3 class="mt-5 text-lg sm:text-xl font-bold">
+        MuscleTech 100% Mass Gainer 
+      </h3>
+
+      <p class="text-gray-400 mt-2 text-sm sm:text-base">
+        5kg Weight Gain Formula, High-Calorie Protein Powder for Muscle Growth and Recovery
+      </p>
+
+      <div class="flex justify-between items-center mt-5">
+
+        <span class="text-yellow-400 text-xl sm:text-2xl font-bold">
+          $49
+        </span>
+
+        <button class="btn-yellow px-4 sm:px-5 py-2 rounded-lg">
+          Buy Now
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- PRODUCT -->
+    <div class="bg-zinc-900 rounded-[24px] sm:rounded-[30px] p-5 sm:p-6 border border-white/10 transition duration-500 transform-gpu hover:-translate-y-4 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(255,215,0,0.25),0_20px_60px_rgba(0,0,0,0.6)] relative group overflow-hidden">
+
+      <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 bg-[radial-gradient(circle_at_top,rgba(255,215,0,0.18),transparent_60%)]"></div>
+
+      <img src="images/w1.webp" class="h-[200px] sm:h-[220px] lg:h-[250px] object-cover w-full rounded-2xl">
+
+      <h3 class="mt-5 text-lg sm:text-xl font-bold">
+        light intake Mass Gainer Pro 
+      </h3>
+
+      <p class="text-gray-400 mt-2 text-sm sm:text-base">
+        5kg Weight Gain Formula, high in protein and calories for muscle growth and recovery
+      </p>
+
+      <div class="flex justify-between items-center mt-5">
+
+        <span class="text-yellow-400 text-xl sm:text-2xl font-bold">
+          $49
+        </span>
+
+        <button onclick="openModal()" class="btn-yellow px-4 sm:px-5 py-2 rounded-lg">
+          Buy Now
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="py-16 sm:py-24 lg:py-28 px-4 sm:px-6 bg-zinc-950 overflow-hidden">
+
+  <div class="text-center mb-12 sm:mb-16">
+    <h2 class="heading-font text-3xl sm:text-4xl lg:text-5xl text-yellow-400 uppercase">
+      Success Stories
+    </h2>
+
+    <p class="text-gray-400 mt-4 text-sm sm:text-base max-w-2xl mx-auto">
+      Real transformations from real members.
+    </p>
+  </div>
+
+  <div class="swiper testimonialSwiper max-w-7xl mx-auto">
+
+    <div class="swiper-wrapper">
+
+      <!-- TESTIMONIAL -->
+      <div class="swiper-slide px-2 ">
+        <div class="testimonial-card">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-14 sm:w-16 h-14 sm:h-16 rounded-full mx-auto mb-4">
+          <h4 class="text-base sm:text-lg">Michael Jordan</h4>
+          <span class="text-sm sm:text-base">Lost 30kg</span>
+          <p class="text-sm sm:text-base">StrongX completely transformed my body and confidence.</p>
+        </div>
+      </div>
+
+      <!-- TESTIMONIAL -->
+      <div class="swiper-slide px-2">
+        <div class="testimonial-card">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-14 sm:w-16 h-14 sm:h-16 rounded-full mx-auto mb-4">
+          <h4 class="text-base sm:text-lg">Sarah Williams</h4>
+          <span class="text-sm sm:text-base">Lost 18kg</span>
+          <p class="text-sm sm:text-base">The trainers kept me motivated throughout my journey.</p>
+        </div>
+      </div>
+
+      <!-- TESTIMONIAL -->
+      <div class="swiper-slide px-2">
+        <div class="testimonial-card">
+          <img src="https://randomuser.me/api/portraits/men/67.jpg" class="w-14 sm:w-16 h-14 sm:h-16 rounded-full mx-auto mb-4">
+          <h4 class="text-base sm:text-lg">David Stone</h4>
+          <span class="text-sm sm:text-base">Gained 12kg Muscle</span>
+          <p class="text-sm sm:text-base">The nutrition and training plan delivered incredible results.</p>
+        </div>
+      </div>
+
+      <!-- TESTIMONIAL -->
+      <div class="swiper-slide px-2">
+        <div class="testimonial-card">
+          <img src="https://randomuser.me/api/portraits/women/21.jpg" class="w-14 sm:w-16 h-14 sm:h-16 rounded-full mx-auto mb-4">
+          <h4 class="text-base sm:text-lg">Jessica Lee</h4>
+          <span class="text-sm sm:text-base">Lost 25kg</span>
+          <p class="text-sm sm:text-base">I feel healthier, stronger and more confident than ever.</p>
+        </div>
+      </div>
+
+      <!-- TESTIMONIAL -->
+      <div class="swiper-slide px-2">
+        <div class="testimonial-card">
+          <img src="https://randomuser.me/api/portraits/men/55.jpg" class="w-14 sm:w-16 h-14 sm:h-16 rounded-full mx-auto mb-4">
+          <h4 class="text-base sm:text-lg">Chris Adams</h4>
+          <span class="text-sm sm:text-base">Transformation Winner</span>
+          <p class="text-sm sm:text-base">StrongX gave me the structure and support I needed.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="membership" class="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 bg-black">
+
+  <div class="text-center mb-12 sm:mb-16 lg:mb-20">
+
+    <h2 class="heading-font text-3xl sm:text-4xl lg:text-5xl text-yellow-400 uppercase">
+      Membership Plans
+    </h2>
+
+    <p class="text-gray-400 mt-4 text-sm sm:text-base max-w-2xl mx-auto">
+      Choose the package that fits your goals.
+    </p>
+
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 max-w-7xl mx-auto">
+
+    <!-- MONTHLY -->
+    <div class="bg-zinc-900 rounded-[28px] sm:rounded-[35px] p-6 sm:p-8 lg:p-10 border border-white/10">
+
+      <h3 class="heading-font text-2xl sm:text-3xl">
+        Monthly
+      </h3>
+
+      <div class="text-4xl sm:text-5xl lg:text-6xl text-yellow-400 font-black mt-5">
+        $29
+      </div>
+
+      <p class="text-gray-400 mt-2 text-sm sm:text-base">
+        per month
+      </p>
+
+      <ul class="space-y-3 sm:space-y-4 mt-6 sm:mt-8 text-sm sm:text-base">
+        <li>✓ Unlimited Gym Access</li>
+        <li>✓ Locker Room</li>
+        <li>✓ Group Classes</li>
+      </ul>
+
+      <button onclick="openModal()" class="btn-yellow w-full py-3 sm:py-4 rounded-xl mt-8 sm:mt-10">
+        Join Now
+      </button>
+
+    </div>
+
+    <!-- 6 MONTHS -->
+    <div class="relative bg-yellow-400 text-black rounded-[28px] sm:rounded-[35px] p-6 sm:p-8 lg:p-10 lg:scale-110 shadow-[0_0_70px_rgba(255,230,0,.4)]">
+
+      <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-black text-yellow-400 px-4 sm:px-5 py-1 sm:py-2 rounded-full text-xs sm:text-sm font-bold">
+        MOST POPULAR
+      </div>
+
+      <h3 class="heading-font text-2xl sm:text-3xl">
+        6 Months
+      </h3>
+
+      <div class="text-4xl sm:text-5xl lg:text-6xl font-black mt-5">
+        $149
+      </div>
+
+      <p class="mt-2 text-sm sm:text-base">
+        Save 20%
+      </p>
+
+      <ul class="space-y-3 sm:space-y-4 mt-6 sm:mt-8 text-sm sm:text-base">
+        <li>✓ Unlimited Gym Access</li>
+        <li>✓ Personal Trainer</li>
+        <li>✓ Nutrition Plan</li>
+        <li>✓ Free Supplements Guide</li>
+      </ul>
+
+      <button onclick="openModal()" class="bg-black text-yellow-400 w-full py-3 sm:py-4 rounded-xl mt-8 sm:mt-10">
+        Get Started
+      </button>
+
+    </div>
+
+    <!-- YEARLY -->
+    <div class="bg-zinc-900 rounded-[28px] sm:rounded-[35px] p-6 sm:p-8 lg:p-10 border border-white/10">
+
+      <h3 class="heading-font text-2xl sm:text-3xl">
+        Yearly
+      </h3>
+
+      <div class="text-4xl sm:text-5xl lg:text-6xl text-yellow-400 font-black mt-5">
+        $249
+      </div>
+
+      <p class="text-gray-400 mt-2 text-sm sm:text-base">
+        Best Value
+      </p>
+
+      <ul class="space-y-3 sm:space-y-4 mt-6 sm:mt-8 text-sm sm:text-base">
+        <li>✓ Everything Included</li>
+        <li>✓ VIP Access</li>
+        <li>✓ Personal Coach</li>
+        <li>✓ Diet Tracking</li>
+      </ul>
+
+      <button onclick="openModal()" class="btn-yellow w-full py-3 sm:py-4 rounded-xl mt-8 sm:mt-10">
+        Join Now
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="py-28 px-6 bg-zinc-950">
+
+  <div class="text-center mb-16">
+
+    <h2 class="heading-font text-5xl text-yellow-400 uppercase">
+      Meet Our Experts
+    </h2>
+
+    <p class="text-gray-400 mt-4 max-w-2xl mx-auto">
+      Our certified trainers and nutrition specialists are dedicated to helping you achieve your fitness goals.
+    </p>
+
+  </div>
+
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+
+    <!-- Trainer 1 -->
+    <div class="group">
+
+      <div class="relative overflow-hidden rounded-[30px] border-2 border-yellow-400/30">
+
+        <img
+          src="https://images.unsplash.com/photo-1567013127542-490d757e51fc"
+          class="w-full h-[420px] object-cover group-hover:scale-110 transition duration-700"
+        >
+
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+
+          <div class="absolute top-4 right-4 bg-yellow-400 text-black px-4 py-2 rounded-full text-xs font-bold">
+          COACH
+        </div>
+
+      </div>
+
+      <div class="mt-5 text-center">
+        <h3 class="text-2xl font-bold text-white">
+          Alex Smith
+        </h3>
+
+        <p class="text-yellow-400 mt-2">
+          Strength Coach
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Trainer 2 -->
+    <div class="group">
+
+      <div class="relative overflow-hidden rounded-[30px] border-2 border-yellow-400/30">
+
+        <img
+          src="https://images.unsplash.com/photo-1550345332-09e3ac987658"
+          class="w-full h-[420px] object-cover group-hover:scale-110 transition duration-700"
+        >
+
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+
+          <div class="absolute top-4 right-4 bg-yellow-400 text-black px-4 py-2 rounded-full text-xs font-bold">
+          COACH
+        </div>
+
+      </div>
+
+      <div class="mt-5 text-center">
+        <h3 class="text-2xl font-bold text-white">
+          Marcus Johnson
+        </h3>
+
+        <p class="text-yellow-400 mt-2">
+          Bodybuilding Coach
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Trainer 3 -->
+    <div class="group">
+
+      <div class="relative overflow-hidden rounded-[30px] border-2 border-yellow-400/30">
+
+        <img
+          src="https://images.unsplash.com/photo-1549476464-37392f717541"
+          class="w-full h-[420px] object-cover group-hover:scale-110 transition duration-700"
+        >
+
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+
+          <div class="absolute top-4 right-4 bg-yellow-400 text-black px-4 py-2 rounded-full text-xs font-bold">
+          COACH
+        </div>
+      </div>
+
+      <div class="mt-5 text-center">
+        <h3 class="text-2xl font-bold text-white">
+          Ethan Carter
+        </h3>
+
+        <p class="text-yellow-400 mt-2">
+          Functional Fitness Coach
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Dietitian -->
+    <div class="group">
+
+      <div class="relative overflow-hidden rounded-[30px] border-2 border-yellow-400/30">
+
+        <img
+          src="https://images.unsplash.com/photo-1594824476967-48c8b964273f"
+          class="w-full h-[420px] object-cover group-hover:scale-110 transition duration-700"
+        >
+
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+
+        <!-- Badge -->
+        <div class="absolute top-4 right-4 bg-yellow-400 text-black px-4 py-2 rounded-full text-xs font-bold">
+          NUTRITION
+        </div>
+
+      </div>
+
+      <div class="mt-5 text-center">
+        <h3 class="text-2xl font-bold text-white">
+          Sarah Williams
+        </h3>
+
+        <p class="text-yellow-400 mt-2">
+          Certified Dietitian
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="py-16 sm:py-24 lg:py-32 px-4 sm:px-6">
+
+  <div class="max-w-6xl mx-auto relative overflow-visible">
+
+    <!-- DUMBBELL -->
+    <img
+      src="images/a301e400-e75a-4db2-ae82-2b947f903bc0_removalai_preview.png"
+      alt="Dumbbell"
+      class="absolute -top-8 sm:-top-12 lg:-top-16 -left-4 sm:-left-8 lg:-left-16 w-24 sm:w-40 lg:w-[18vw] rotate-[-20deg] z-20 pointer-events-none"
+    >
+
+    <!-- CARD -->
+    <div class="bg-gradient-to-r from-yellow-400 to-yellow-300 rounded-[24px] sm:rounded-[30px] lg:rounded-[40px] p-8 sm:p-12 lg:p-16 text-black text-center relative z-10 shadow-[0_25px_80px_rgba(255,230,0,0.25)]">
+
+      <h2 class="heading-font text-3xl sm:text-5xl lg:text-6xl">
+        FITNESS ANYWHERE
+      </h2>
+
+      <p class="max-w-2xl mx-auto mt-4 sm:mt-6 text-base sm:text-lg">
+        Download the StrongX mobile app and track your workouts,
+        nutrition and progress from anywhere.
+      </p>
+
+      <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-5 mt-8 sm:mt-10">
+
+        <button class="bg-black text-yellow-400 px-6 sm:px-8 py-3 sm:py-4 rounded-xl hover:scale-105 transition">
+          App Store
+        </button>
+
+        <button class="bg-black text-yellow-400 px-6 sm:px-8 py-3 sm:py-4 rounded-xl hover:scale-105 transition">
+          Google Play
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<footer class="bg-zinc-950 border-t border-white/10 py-20 px-6 relative overflow-hidden">
+
+  <!-- GLOW BACKGROUND -->
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,230,0,0.08),transparent_60%)]"></div>
+
+  <div class="max-w-7xl mx-auto relative z-10">
+
+    <div class="grid md:grid-cols-4 gap-10">
+
+      <!-- BRAND -->
+      <div class="group p-6 rounded-2xl bg-black/30 border border-white/10 backdrop-blur-lg hover:-translate-y-2 transition duration-500 shadow-[0_10px_40px_rgba(0,0,0,0.6)]">
+
+        <h3 class="heading-font text-3xl text-yellow-400">
+          StrongX
+        </h3>
+
+        <p class="text-gray-400 mt-5 leading-relaxed">
+          Building stronger bodies, sharper minds, and unstoppable discipline.
+        </p>
+
+        <!-- SOCIALS -->
+        <div class="flex gap-4 mt-6">
+
+          <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-yellow-400 hover:text-black transition">
+            <iconify-icon icon="mdi:instagram" class="text-xl"></iconify-icon>
+          </a>
+
+          <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-yellow-400 hover:text-black transition">
+            <iconify-icon icon="mdi:twitter" class="text-xl"></iconify-icon>
+          </a>
+
+          <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-yellow-400 hover:text-black transition">
+            <iconify-icon icon="mdi:linkedin" class="text-xl"></iconify-icon>
+          </a>
+
+          <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-yellow-400 hover:text-black transition">
+            <iconify-icon icon="mdi:youtube" class="text-xl"></iconify-icon>
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- COMPANY -->
+      <div class="group p-6 rounded-2xl bg-black/30 border border-white/10 backdrop-blur-lg hover:-translate-y-2 transition duration-500">
+
+        <h4 class="font-bold text-white mb-5">Company</h4>
+
+        <ul class="space-y-3 text-gray-400">
+          <li><a class="hover:text-yellow-400 cursor-pointer transition" href="#home">About</a></li>
+          <li><a class="hover:text-yellow-400 cursor-pointer transition" href="#services">Services </a></li>
+          <li><a class="hover:text-yellow-400 cursor-pointer transition" href="#events">Event</a></li>
+          <li><a class="hover:text-yellow-400 cursor-pointer transition" href="#equipment">Equipment</a></li>
+          <li><a class="hover:text-yellow-400 cursor-pointer transition" href="#membership">Membership</a></li>
+        </ul>
+
+      </div>
+
+      <!-- MEMBERSHIP -->
+      <div class="group p-6 rounded-2xl bg-black/30 border border-white/10 backdrop-blur-lg hover:-translate-y-2 transition duration-500">
+
+        <h4 class="font-bold text-white mb-5">Membership</h4>
+
+        <ul class="space-y-3 text-gray-400 block">
+          <li class="hover:text-yellow-400 cursor-pointer transition" onclick="openModal()">Monthly Plan</li>
+          <li class="hover:text-yellow-400 cursor-pointer transition" onclick="openModal()">6 Months Plan</li>
+          <li class="hover:text-yellow-400 cursor-pointer transition" onclick="openModal()">Yearly Plan</li>
+          <li class="hover:text-yellow-400 cursor-pointer transition" onclick="openModal()">VIP Access</li>
+        </ul>
+
+      </div>
+
+      <!-- NEWSLETTER -->
+      <div class="group p-6 rounded-2xl bg-black/30 border border-white/10 backdrop-blur-lg hover:-translate-y-2 transition duration-500">
+
+        <h4 class="font-bold text-white mb-5">Newsletter</h4>
+
+        <p class="text-gray-400 text-sm mb-4">
+          Get fitness tips, updates & offers.
+        </p>
+
+        <input
+          placeholder="Enter email"
+          class="w-full p-4 rounded-xl bg-black border border-white/10 text-white focus:outline-none focus:border-yellow-400"
+        >
+
+        <button onclick="openModal()" class="mt-4 w-full bg-yellow-400 text-black font-bold py-3 rounded-xl hover:scale-105 transition">
+          Subscribe
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+
+      <p>
+        © 2026 StrongX Fitness. All rights reserved.
+      </p>
+
+      <p class="mt-4 md:mt-0 text-yellow-400" >
+        Designed by VIKTAR 
+      </p>
+
+    </div>
+
+  </div>
+
+</footer>
+
+  <!-- SWIPER JS -->
+   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+   <script src="script.js"></script>
+
+</body>
+
+<!-- NOT LAUNCHED MODAL -->
+<div id="modal" class="hidden fixed inset-0 z-[999] bg-black/80 flex items-center justify-center">
+
+  <div class="bg-zinc-900 border border-yellow-400/30 rounded-[30px] p-10 text-center max-w-md shadow-[0_0_60px_rgba(255,230,0,0.2)]">
+
+    <h2 class="text-3xl font-bold text-yellow-400 heading-font">
+      Not Launched Yet
+    </h2>
+
+    <p class="text-gray-300 mt-4">
+      This feature is currently under development. Stay tuned!
+    </p>
+
+    <button onclick="closeModal()" class="mt-8 bg-yellow-400 text-black px-6 py-3 rounded-xl font-bold">
+      Close
+    </button>
+
+  </div>
+
+</div>
+</html>
